@@ -1,0 +1,243 @@
+@font-face {
+ font-family:"Inter Tight";
+ src:url("../fonts/inter-tight-latin.woff2") format("woff2");
+ font-style:normal;
+ font-weight:400 900;
+ font-display:swap;
+}
+:root {
+ --paper:#f6ede0;
+ --bg:var(--paper);
+ --ink:#211810;
+ --muted:#5b4533;
+ --rule:#cdbba4;
+ --accent:#304454;
+ --wash:#eadcc8;
+ --type:"Inter Tight",Arial,sans-serif;
+ --serif:var(--type);
+ --trace-tile:#fffaf0;
+ --trace-wall:#435565;
+ --trace-wall-mark:#fff1d3;
+ --trace-lines:#9b85665f;
+ --trace-map-paper:#f2e7d4;
+ --trace-map-lines:#d9c6ab;
+ font-family:var(--type);
+}
+.site-head {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ align-items:center;
+ gap:.5rem;
+ border-color:var(--rule);
+}
+.site-head h1 {
+ font-weight:655;
+ font-size:clamp(2.6rem,5.75vw,4.35rem);
+ line-height:.94;
+ letter-spacing:-.085em;
+}
+.trace-desk {
+ justify-self:start;
+ display:inline-flex;
+ align-items:center;
+ gap:.35rem;
+ min-height:44px;
+ color:var(--muted);
+ font-size:.9rem;
+ font-weight:600;
+ text-decoration:none;
+ text-underline-offset:.23em;
+}
+.trace-desk:hover {text-decoration:underline}
+#new-board {justify-self:end}
+.primary:hover:not(:disabled) {background:#243542}
+.neuron.intro-active {background:#f1ddc2;outline-color:#cfa87e}
+#trace .board-heading h2,#trace .field-notes h2,#trace .next-pattern h2 {font-weight:620;letter-spacing:-.035em}
+.board-wrap {border-color:#b6a386;background:var(--trace-tile);box-shadow:1px 3px 5px #54321815}
+.direction-pad button {font-family:system-ui,sans-serif;background:#fbf1e2;border-color:#cbb79d;border-bottom-color:#a99479;box-shadow:0 1px 0 #ddcbb1}
+.direction-pad button:active {background:#e9d8bf;box-shadow:none}
+.mode-control .selected {background:#fff8eb;border-color:#ccb79b}
+.legend .wall {background:var(--trace-wall);color:var(--trace-wall-mark)}
+.board-message {background:#f9efdef5}
+#onboarding,#reset-board {background:#fcf2e3;border-color:#cbb69b;color:var(--ink)}
+#onboarding::backdrop,#reset-board::backdrop {background:#24180e71}
+#onboarding .onboarding-heading h1,#reset-title {letter-spacing:-.05em;font-weight:645}
+#onboarding .onboarding-panels h2 {font-family:var(--type);font-weight:650}
+
+#onboarding,#reset-board {background-image:url("paper.webp?v=f4be62d2b273");background-position:center;background-size:850px auto}
+#onboarding::backdrop {backdrop-filter:none}
+#onboarding .onboarding-panels {
+ border-block:1px solid #b9a98c;
+ padding:.7rem 0 1.15rem;
+}
+#onboarding .onboarding-panels article {
+ background:transparent;
+ border:0;
+ border-radius:0;
+}
+#onboarding .onboarding-panels article + article {border-left:1px solid #cbbba1}
+#onboarding .onboarding-panels canvas {mix-blend-mode:multiply;background:transparent}
+#onboarding .panel-number {color:#516578}
+.onboarding-bottom .primary {
+ color:#fffdf4;
+ background-color:#304454;
+ background-image:url("pigment.webp?v=cf83e9822923");
+ background-size:210%;
+ background-position:center;
+ border-color:#304454;
+}
+.onboarding-bottom .primary:hover:not(:disabled) {background-blend-mode:multiply}
+
+#onboarding .onboarding-panels p,.game-instructions p,.onboarding-bottom p {color:var(--muted)}
+/* Typography and controls share the board's margin on phones. */
+.onboarding-reading {display:contents}
+.onboarding-tip {font-size:.875rem;color:var(--muted);margin:0 0 1rem}
+@media(max-width:759px) {
+ #trace {width:min(calc(100% - 24px),32rem);padding-top:.5rem}
+ .site-head {margin:0 0 .85rem;padding:0 0 .4rem}
+ .site-head h1 {font-size:2.65rem}
+ .trace-desk {font-size:.91rem}
+ #new-board {margin:0;padding-inline:.35rem}
+ .board-heading {margin:0 0 .55rem;gap:.2rem .5rem}
+ .metric {font-size:.85rem}
+ #status {min-height:0;margin:.4rem 0;font-size:.875rem}
+ #status:empty {display:none}
+ .touch-controls {margin:.75rem auto 0}
+ .direction-pad button {width:clamp(50px,14.5vw,58px);height:50px;font-size:1.3rem}
+ .zoom-button {inset:.1rem 0 auto auto;font-size:.8rem}
+ .field-notes {margin-inline:0}
+ .mode-control button {min-height:44px}
+ .field-detail summary {font-size:.93rem}
+ #intro-progress {top:7px;left:7px;right:7px;gap:.45rem;padding:.38rem .55rem;min-height:52px}
+ #skip-build {min-height:44px;padding:.3rem}
+}
+@media(max-width:640px) {
+ #onboarding {
+  --reading-gutter:clamp(1rem,5vw,1.65rem);
+  overflow:hidden;
+  background-position:top center;
+ }
+ #onboarding > section:not([hidden]) {
+  display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;min-height:0;
+  margin:0 auto;
+ }
+ .onboarding-reading {
+  display:block;overflow:auto;overscroll-behavior:contain;min-width:0;
+  padding:calc(clamp(1.25rem,4dvh,2.25rem) + env(safe-area-inset-top,0px)) var(--reading-gutter) 1rem;
+ }
+ .onboarding-heading {padding:0}
+ .onboarding-heading .eyebrow {font-size:.73rem;letter-spacing:.16em}
+ #onboarding .onboarding-heading h1 {
+  font-size:clamp(1.8rem,7.3vw,2.55rem);max-width:19ch;line-height:1.04;
+  margin:.6rem 0 clamp(1.15rem,2.8dvh,1.7rem);text-wrap:balance;
+ }
+ #onboarding .onboarding-panels {border-block:0;padding:0;margin:0}
+ #onboarding .onboarding-panels article,#onboarding .onboarding-panels article + article {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(86px,34%);
+  grid-template-areas:"title art" "copy art";
+  grid-template-rows:auto 1fr;column-gap:clamp(.65rem,3vw,1.15rem);
+  border:0;border-top:1px solid var(--rule);padding:clamp(.8rem,2dvh,1.15rem) 0;
+ }
+ #onboarding .onboarding-panels canvas {
+  grid-area:art;width:100%;height:auto;align-self:center;margin:0;
+  border:1px solid #b8a58869;background:#eadbc0;border-radius:4px;
+ }
+ #onboarding .onboarding-panels h2 {grid-area:title;font-size:1.15rem;margin:0 0 .28rem}
+ #onboarding .onboarding-panels p,.game-instructions p {font-size:.97rem;line-height:1.45}
+ #onboarding .onboarding-bottom {
+  display:block;padding:.72rem var(--reading-gutter) calc(.72rem + env(safe-area-inset-bottom,0px));
+  border-top:1px solid var(--rule);background:#f8efde;
+ }
+ #onboarding .onboarding-bottom>div {
+  position:static;width:auto;display:grid;grid-template-columns:minmax(5.5rem,.78fr) minmax(0,1.22fr);
+  padding:0;border:0;background:transparent;gap:.65rem;
+ }
+ #onboarding .onboarding-bottom button {min-height:49px;font-size:1rem;padding:.45rem .55rem}
+ #onboarding .onboarding-bottom .quiet {border-color:#bba585}
+ .game-instructions {margin:0;padding:0;list-style:none;counter-reset:instructions}
+ .game-instructions li {
+  position:relative;counter-increment:instructions;margin:0;
+  padding:clamp(.85rem,2.2dvh,1.3rem) 0 clamp(.85rem,2.2dvh,1.3rem) 2.25rem;border-top:1px solid var(--rule);
+ }
+ .game-instructions li::before {
+  content:counter(instructions,decimal-leading-zero);
+  position:absolute;left:0;top:clamp(.95rem,2.4dvh,1.45rem);color:var(--accent);font-size:.75rem;
+  font-weight:700;letter-spacing:.08em;
+ }
+ #onboarding .game-instructions h2 {font:650 1.15rem/1.2 var(--type)}
+ .onboarding-tip {margin:.45rem 0 0;font-size:.91rem}
+}
+@media(max-width:355px) {
+ #onboarding .onboarding-panels article,#onboarding .onboarding-panels article + article {
+  grid-template-columns:minmax(0,1fr) minmax(67px,30%);
+ }
+}
+
+/* Native dialogs live above their ancestors' clips. Apply the same moving
+   boundary to the dialog, and draw its tint inside the clipped page. */
+@media (prefers-reduced-motion:no-preference) {
+ :root:is(.turn-paper-wait,.turning-page) .trace-surface :is(#onboarding,#reset-board)::backdrop {background:transparent}
+ :root.turn-paper-wait .trace-surface dialog {clip-path:inset(100%)}
+ :root.turning-page .trace-surface:has(dialog[open])::after {
+  content:"";position:fixed;inset:-100lvh 0;z-index:20;pointer-events:none;background:#24180e71;
+ }
+ :root.turning-page .trace-surface dialog[open] {
+  clip-path:inset(0
+   max(0px,calc(var(--turn-cut-right,0px) - (100vw - 100%) / 2))
+   0 max(0px,calc(var(--turn-cut-left,0px) - (100vw - 100%) / 2)));
+  pointer-events:none;
+ }
+}
+
+.turn-paper{display:none}
+/* Programmatic page-turn focus announces the new main without boxing it in.
+   Skip links and focus styles on actual controls are unchanged. */
+main[data-turn-focus]:focus{outline:none}
+@media (prefers-reduced-motion:no-preference){
+ /* Paint both halves on the root instead of extending a content layer down
+    the page. The color boundary then stays vertical to the viewport bottom. */
+ :root:is(.turn-paper-wait,.turning-page){--turn-paper-color:#ecdcc1;background:var(--turn-paper-color) var(--turn-grain,none) repeat}
+ :root.turning-page:not(.turn-paper-wait){
+  background-image:var(--turn-strip,none),linear-gradient(var(--turn-background-side,to right),transparent var(--turn-background-cut,100%),var(--bg) var(--turn-background-cut,100%)),var(--turn-grain,none);
+  background-size:96px 274px,100% 100vh,auto;
+  background-position:var(--turn-strip-left,0px) 0,0 0,0 0;
+  background-repeat:repeat-y,repeat-y,repeat
+ }
+ :root:is(.turn-paper-wait,.turning-page) body{background:transparent}
+ .turn-paper-wait .page-surface{visibility:hidden}
+ .turning-page .page-surface{clip-path:inset(-200vmax var(--turn-cut-right,0px) -200vmax var(--turn-cut-left,0px))}
+ .turning-page .page-surface .skip{visibility:hidden}
+
+}
+@media (prefers-reduced-motion:reduce){
+ .desk-links a,.desk-return,.desk-object span{transition:none}
+}
+
+@media (pointer:coarse){
+ /* Let the document paint into the safe area; keep the content out of it. */
+ body{min-height:100vh;min-height:100lvh;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+}
+@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
+ /* iOS can fill a native toolbar inset with a single sampled color when
+    a short document ends above the bar. Give it real page pixels there.
+    Never change the solid html/body color that WebKit may sample instead. */
+ :root:is(.desk-intro,.turn-paper-wait,.turning-page) body{min-height:max(100lvh,calc(100svh + 84px))}
+ .desk-intro .paper-rip{position:absolute;height:calc(100lvh + 84px)}
+ /* The browser chrome uses the page tint, not the animated artwork. Use
+    that same base across the mobile sheet; keep relief in the torn edge. */
+ :root:is(.desk-intro,.turn-paper-wait,.turning-page){--turn-paper-color:var(--bg);background:var(--bg)}
+ :root:is(.turn-paper-wait,.turning-page) body{
+  background-color:var(--bg);
+  background-image:var(--turn-grain,none),linear-gradient(var(--turn-paper-color),var(--turn-paper-color));
+  background-size:auto,auto;
+  background-position:0 0,0 0;
+  background-repeat:repeat,repeat;
+ }
+ :root.turning-page:not(.turn-paper-wait) body{
+  background-image:var(--turn-strip,none),linear-gradient(var(--turn-background-side,to right),transparent var(--turn-background-cut,100%),var(--bg) var(--turn-background-cut,100%)),var(--turn-grain,none),linear-gradient(var(--turn-paper-color),var(--turn-paper-color));
+  background-size:96px 274px,100% 100lvh,auto,auto;
+  background-position:var(--turn-strip-left,0px) 0,0 0,0 0,0 0;
+  background-repeat:repeat-y,repeat-y,repeat,repeat
+ }
+}
+
