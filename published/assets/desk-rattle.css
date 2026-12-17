@@ -40,6 +40,9 @@
  z-index:8;
 }
 
+/* Drop the desk labels as ink only, without a paper rectangle. */
+.desk-nav .desk-object > span {background:none}
+
 /* Keep the footer's space while the desk is broken so nothing reflows. */
 .page-surface:has(.desk-scene[data-desk-state]:not([data-desk-state="idle"])) .desk-links {
  visibility:hidden;
